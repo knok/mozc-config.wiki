@@ -29,4 +29,16 @@
 
 PosType型で扱うよう変更がなされている
 
+user_dictionary_storace.ccより
+```
+  const UserDictionary &dic = dictionaries(index);
+  for (size_t i = 0; i < dic.entries_size(); ++i) {
+    const UserDictionaryEntry &entry = dic.entries(i);
+    ofs << entry.key() << "\t" << entry.value() << "\t"
+        << UserDictionaryUtil::GetStringPosType(entry.pos()) << "\t"
+        << entry.comment() << std::endl;
+  }
+```
+
+PosTypeから文字列に戻すメソッドGetStringPosType()が存在する
 
