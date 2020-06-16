@@ -11,4 +11,22 @@
 
 この定義は変わらない
 
-mozc 2.23ではprotocolbufによって定義(生成)されている
+詳細はprotocolbufによって定義(生成)されている
+
+### set_pos (mozc_dic_main.cc line 81)
+
+古いmozcでのみ定義(protobuf)
+
+* posは文字列として定義
+
+新しいmozc:
+```
+  typedef UserDictionary_PosType PosType;
+  static const PosType NOUN =
+    UserDictionary_PosType_NOUN;
+(以下略)
+```
+
+PosType型で扱うよう変更がなされている
+
+
